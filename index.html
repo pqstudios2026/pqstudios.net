@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover PQ Studios Hyderabad - founded by award-winning photographer Sai Kumar Maddina. With 8+ years of expertise in wedding, commercial, and portrait photography, we transform moments into timeless visual masterpieces.">
+    <meta name="description" content="Discover PQ Studios Hyderabad - founded by Sai Kumar Maddina. With 10+ years of expertise in commercial, portrait, and brand photography, we transform moments into timeless visual masterpieces.">
     <title>PQ Studios - Professional Photography Studio | Hyderabad, India</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
                 gap: 30px !important;
             }
             
-            .Portfolio-grid {
+            .gallery-grid {
                 grid-template-columns: repeat(5, 1fr) !important;
             }
             
@@ -466,7 +466,7 @@
         .about-hero,
         .services-hero,
         .contact-hero,
-        .Portfolio-hero {
+        .gallery-hero {
             position: relative;
             min-height: 20vh;
             display: flex;
@@ -767,7 +767,7 @@
             box-shadow: var(--shadow-sm);
         }
 
-        /* ===== Portfolio PAGE ===== */
+        /* ===== GALLERY PAGE ===== */
         .simple-dropdown {
             position: fixed;
             top: 70px;
@@ -831,18 +831,18 @@
             color: #4682b4;
         }
 
-        .Portfolio-page-content {
+        .gallery-page-content {
             padding-top: 70px;
             min-height: 100vh;
         }
 
-        .Portfolio-section {
+        .gallery-section {
             padding: 40px 20px;
             scroll-margin-top: 120px;
         }
 
-        /* ===== Portfolio GRID - RESTORED TO OLD LAYOUT ===== */
-        .Portfolio-grid {
+        /* ===== GALLERY GRID - RESTORED TO OLD LAYOUT ===== */
+        .gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 2px;
@@ -850,24 +850,24 @@
         }
 
         @media (min-width: 768px) {
-            .Portfolio-grid {
+            .gallery-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
         }
 
         @media (min-width: 1024px) {
-            .Portfolio-grid {
+            .gallery-grid {
                 grid-template-columns: repeat(4, 1fr);
             }
         }
 
         @media (min-width: 1400px) {
-            .Portfolio-grid {
+            .gallery-grid {
                 grid-template-columns: repeat(5, 1fr);
             }
         }
 
-        .Portfolio-item {
+        .gallery-item {
             position: relative;
             width: 100%;
             overflow: hidden;
@@ -876,7 +876,7 @@
             cursor: pointer;
         }
 
-        .Portfolio-item img {
+        .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -884,12 +884,12 @@
             transition: transform 0.3s ease;
         }
 
-        .Portfolio-item:hover img {
+        .gallery-item:hover img {
             transform: scale(1.05);
         }
 
-        /* ===== FIXED Portfolio MODAL POPUP ===== */
-        .Portfolio-modal {
+        /* ===== FIXED GALLERY MODAL POPUP ===== */
+        .gallery-modal {
             display: none;
             position: fixed;
             top: 0;
@@ -902,7 +902,7 @@
             align-items: center;
         }
 
-        .Portfolio-modal.active {
+        .gallery-modal.active {
             display: flex;
         }
 
@@ -1391,28 +1391,98 @@
             background: linear-gradient(135deg, #FF0000, #CC0000);
         }
 
-        .all-features-list li {
-            color: rgba(255,255,255,0.9);
+        /* ===== FOOTER ACCORDION (used by both Services & Quick Links) ===== */
+        .footer-accordion {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .footer-accordion-toggle {
+            width: 100%;
+            height: 52px;                              /* ← SAME fixed height for both */
             display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 0.5rem;
-            line-height: 1.5;
-            transition: var(--transition);
-            padding: 4px 8px;
-            border-radius: 4px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: none;
+            padding: 0 18px;                           /* ← SAME padding for both */
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;                           /* ← SAME font size for both */
             cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
         }
 
-        .all-features-list li:hover {
+        .footer-accordion-toggle:hover {
+            background: rgba(70, 130, 180, 0.35);
+        }
+
+        .footer-accordion-toggle .footer-acc-icon {
+            color: #6ba1d6;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .footer-accordion-toggle .footer-acc-chevron {
+            color: #6ba1d6;
+            font-size: 0.85rem;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .footer-accordion.open .footer-acc-chevron {
+            transform: rotate(180deg);
+        }
+
+        .footer-accordion-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .footer-accordion.open .footer-accordion-panel {
+            max-height: 600px;
+        }
+
+        .footer-accordion-panel ul {
+            padding: 10px 12px 14px;
+            margin: 0;
+        }
+
+        .footer-accordion-panel ul li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 10px;
+            margin-bottom: 2px;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            transform: none;
+        }
+
+        .footer-accordion-panel ul li:hover {
             background: rgba(255, 255, 255, 0.1);
-            transform: translateX(5px);
+            color: #ffffff;
+            padding-left: 14px;
         }
 
-        .all-features-list li i {
-            color: #4ECDC4;
-            font-size: 0.8rem;
-            margin-top: 4px;
+        .footer-accordion-panel ul li i {
+            color: #6ba1d6;
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
         }
 
         .footer-bottom {
@@ -1486,7 +1556,7 @@
             
             /* Larger touch targets for mobile */
             .featured-item,
-            .Portfolio-item {
+            .gallery-item {
                 cursor: pointer;
             }
             
@@ -1898,13 +1968,39 @@
             margin-left: auto;
             margin-right: auto;
         }
+
+        /* ===== FIX: FOOTER GRID + OVERFLOW (v3) ===== */
+        .footer {
+            overflow-x: hidden;
+        }
+
+        .footer-grid {
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1.3fr 1fr 0.9fr;
+                gap: 2rem;
+            }
+        }
+
+        .footer-grid > div {
+            min-width: 0;
+        }
     </style>
 </head>
 <body>
-    <!-- Portfolio Modal Popup -->
-    <div class="Portfolio-modal" id="PortfolioModal">
+    <!-- Gallery Modal Popup -->
+    <div class="gallery-modal" id="galleryModal">
         <div class="modal-content">
-            <button class="modal-close" id="modalClose" aria-label="Close Portfolio">
+            <button class="modal-close" id="modalClose" aria-label="Close gallery">
                 <i class="fas fa-times"></i>
             </button>
             <button class="modal-nav-btn modal-prev" id="modalPrev" aria-label="Previous image">
@@ -1932,7 +2028,7 @@
                 <ul class="nav-items">
                     <li><a href="#home" class="nav-link active" onclick="event.preventDefault(); showPage('home');">Home</a></li>
                     <li><a href="#services" class="nav-link" onclick="event.preventDefault(); showPage('services');">Services</a></li>
-                    <li><a href="#Portfolio" class="nav-link" onclick="event.preventDefault(); showPage('Portfolio');">Portfolio</a></li>
+                    <li><a href="#gallery" class="nav-link" onclick="event.preventDefault(); showPage('gallery');">Portfolio</a></li>
                     <li><a href="#about" class="nav-link" onclick="event.preventDefault(); showPage('about');">About</a></li>
                     <li><a href="#contact" class="nav-link" onclick="event.preventDefault(); showPage('contact');">Contact</a></li>
                 </ul>
@@ -1952,7 +2048,7 @@
             <ul class="nav-items">
                 <li><a href="#home" class="nav-link active" onclick="event.preventDefault(); showPage('home');"><i class="fas fa-home"></i> Home</a></li>
                 <li><a href="#services" class="nav-link" onclick="event.preventDefault(); showPage('services');"><i class="fas fa-camera"></i> Services</a></li>
-                <li><a href="#Portfolio" class="nav-link" onclick="event.preventDefault(); showPage('Portfolio');"><i class="fas fa-images"></i> Portfolio</a></li>
+                <li><a href="#gallery" class="nav-link" onclick="event.preventDefault(); showPage('gallery');"><i class="fas fa-images"></i> Portfolio</a></li>
                 <li><a href="#about" class="nav-link" onclick="event.preventDefault(); showPage('about');"><i class="fas fa-user"></i> About</a></li>
                 <li><a href="#contact" class="nav-link" onclick="event.preventDefault(); showPage('contact');"><i class="fas fa-envelope"></i> Contact</a></li>
             </ul>
@@ -1991,7 +2087,7 @@
                     </div>
                     
                     <div class="text-center" style="margin-top: 2rem;">
-                        <a href="#Portfolio" class="btn btn-primary btn-spacing" onclick="event.preventDefault(); showPage('Portfolio');">
+                        <a href="#gallery" class="btn btn-primary btn-spacing" onclick="event.preventDefault(); showPage('gallery');">
                             <i class="fas fa-images"></i> Explore Complete Portfolio
                         </a>
                     </div>
@@ -2018,7 +2114,7 @@
             <section class="services-hero">
                 <div class="container">
                     <h1 class="hero-title">Comprehensive <span class="highlight">Photography Services</span></h1>
-                    <p class="hero-subtitle">Elevating brands and capturing moments through masterful visual storytelling</p>
+                   <!--  <p class="hero-subtitle">Elevating brands and capturing moments through masterful visual storytelling</p> -->
                 </div>
             </section>
 
@@ -2034,22 +2130,22 @@
             </section>
         </div>
 
-        <!-- Portfolio PAGE -->
-        <div id="Portfolio-page" class="page">
+        <!-- GALLERY PAGE -->
+        <div id="gallery-page" class="page">
             <div class="simple-dropdown">
-                <button class="simple-dropdown-toggle" id="PortfolioDropdownToggle">
+                <button class="simple-dropdown-toggle" id="galleryDropdownToggle">
                     <span>Select Portfolio Category</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
                 
-                <div class="simple-dropdown-menu" id="PortfolioDropdownMenu">
+                <div class="simple-dropdown-menu" id="galleryDropdownMenu">
                     <!-- Categories loaded by JavaScript -->
                 </div>
             </div>
 
-            <div class="Portfolio-page-content">
-                <div id="PortfolioSections">
-                    <!-- Portfolio sections loaded by JavaScript -->
+            <div class="gallery-page-content">
+                <div id="gallerySections">
+                    <!-- Gallery sections loaded by JavaScript -->
                 </div>
             </div>
         </div>
@@ -2059,7 +2155,7 @@
             <section class="about-hero">
                 <div class="container">
                     <h1 class="hero-title">About <span class="highlight">PQ Studios</span></h1>
-                    <p class="hero-subtitle">Master Photography in Hyderabad by Award-Winning Photographer Sai Kumar Maddina</p>
+                   <!--  <p class="hero-subtitle">Master Photography in Hyderabad by  Sai Kumar Maddina </p> -->
                 </div>
             </section>
 
@@ -2076,7 +2172,7 @@
                         
                         <h2>About Me: The Visionary Behind PQ Studios</h2>
                         
-                        <p>I am <span class="owner-name">Sai Kumar Maddina</span>, the founder and principal photographer at PQ Studios Hyderabad. With over eight years of dedicated expertise in professional photography, I have established our studio as Hyderabad's premier destination for exceptional visual storytelling.</p>
+                        <p>I am <span class="owner-name">Sai Kumar Maddina</span>, the founder and principal photographer at PQ Studios Hyderabad. With over a decade of dedicated expertise in professional photography, I have established our studio as Hyderabad's premier destination for exceptional visual storytelling.</p>
                         
                         <p>My journey in photography began with formal education in visual arts, complemented by continuous mastery of evolving photographic techniques. This academic foundation, combined with extensive field experience, enables me to approach each project with both artistic vision and technical precision.</p>
                         
@@ -2085,7 +2181,7 @@
                         <!-- SIMPLIFIED STATS GRID -->
                         <div class="stats-grid">
                             <div class="stat-card">
-                                <div class="stat-number">8+</div>
+                                <div class="stat-number">10+</div>
                                 <div class="stat-label">Years of Excellence</div>
                             </div>
                             <div class="stat-card">
@@ -2164,7 +2260,7 @@
                                 </div>
                                 <div>
                                     <h4>Strategic Location</h4>
-                                    <p>Conveniently situated in Hyderabad's Hitech City, serving clients throughout India with professional photography excellence.</p>
+                                    <p>Conveniently situated in Pragathi Nagar, Hyderabad 500090, serving clients throughout India with professional photography excellence.</p>
                                 </div>
                             </div>
                             <div class="expertise-item">
@@ -2208,7 +2304,7 @@
                                 </div>
                                 <div>
                                     <h4>Comprehensive Service Portfolio</h4>
-                                    <p>From wedding photography to commercial brand imaging, we offer complete photographic solutions under one roof.</p>
+                                    <p>From commercial brand imaging to portrait sessions, we offer complete photographic solutions under one roof.</p>
                                 </div>
                             </div>
                             <div class="expertise-item">
@@ -2231,7 +2327,7 @@
                             <p>Experience the excellence that has earned us outstanding reviews from satisfied clients</p>
                         
                             <!-- Google Badge -->
-                            <a href="https://www.google.com/search?sca_esv=4ba3af865432350d&sxsrf=ANbL-n7ybU_i7VkDIfHZC74mA1I2ndWa0Q:1768645451058&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOaIGCz296tTmAN5YG53c9HZ6MyYwJqV2bC59-N-qs-Bq_X9T6IawoQswVPUHDjoU0vTzWCfX0U_4_Fnlgx3MFGDdnj8F&q=P+Q+Studios+Reviews&sa=X&ved=2ahUKEwjp2t_erZKSAxUvWnADHewqCIcQ0bkNegQIIxAH&biw=1920&bih=957&dpr=1&aic=0" 
+                            <a href="https://www.google.com/search?q=pq+studios+hyderabad+reviews" 
                                target="_blank" 
                                rel="noopener noreferrer"
                                class="clickable-google-badge">
@@ -2249,7 +2345,7 @@
                         <!-- Reviews Track -->
                         <div class="reviews-container">
                             <div class="reviews-track" id="reviewsTrack">
-                                <!-- Review 1 -->
+                                <!-- Review 1 (UPDATED: non-wedding testimonial) -->
                                 <div class="review-card">
                                     <div class="review-header">
                                         <div class="review-avatar">RK</div>
@@ -2262,7 +2358,7 @@
                                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                     </div>
                                     <div class="review-content">
-                                        Exceptional wedding photography services from PQ Studios. Sai and his team captured every precious moment with artistic precision and emotional depth. Highly recommended for any photography requirement in Hyderabad.
+                                        Outstanding commercial photography services from PQ Studios. Sai and his team captured our brand's essence with artistic precision and professional depth. Highly recommended for any business photography requirement in Hyderabad.
                                     </div>
                                 </div>
                                 
@@ -2347,7 +2443,7 @@
                                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                                     </div>
                                     <div class="review-content">
-                                        Exceptional wedding photography services from PQ Studios. Sai and his team captured every precious moment with artistic precision and emotional depth. Highly recommended for any photography requirement in Hyderabad.
+                                        Outstanding commercial photography services from PQ Studios. Sai and his team captured our brand's essence with artistic precision and professional depth. Highly recommended for any business photography requirement in Hyderabad.
                                     </div>
                                 </div>
                                 
@@ -2427,7 +2523,6 @@
                                 <label for="service" class="form-label required">Service Requirement *</label>
                                 <select id="service" name="service" class="form-control" required>
                                     <option value="">Select photography service</option>
-                                    <option value="food">Wedding & Events Photography</option>
                                     <option value="commercial">Commercial & Brand Photography</option>
                                     <option value="portrait">Portrait & Lifestyle Photography</option>
                                     <option value="product">Product & Food Photography</option>
@@ -2484,7 +2579,7 @@
                         </div>
                         <div class="contact-item">
                             <i class="fas fa-map-marker-alt"></i>
-                            <span>Hitech City, Hyderabad | Serving Across India</span>
+                            <span>Pragathi Nagar, Hyderabad 500090 | Serving Across India</span>
                         </div>
                         <div class="contact-item">
                             <i class="fas fa-clock"></i>
@@ -2512,76 +2607,106 @@
                     </div>
                 </div>
                 
+                <!-- Professional Accordion Service Menu -->
                 <div>
-                    <h3>Core Services</h3>
-                    <ul>
-                        <li onclick="goToService('food')" style="cursor: pointer;">
-                            <i class="fas fa-utensils"></i> Food Photography
-                        </li>
-                        <li onclick="goToService('product')" style="cursor: pointer;">
-                            <i class="fas fa-box-open"></i> Product Photography
-                        </li>
-                        <li onclick="goToService('fashion')" style="cursor: pointer;">
-                            <i class="fas fa-tshirt"></i> Fashion Photography
-                        </li>
-                        <li onclick="goToService('pets')" style="cursor: pointer;">
-                            <i class="fas fa-paw"></i> Pet Photography
-                        </li>
-                        <li onclick="goToService('brand')" style="cursor: pointer;">
-                            <i class="fas fa-briefcase"></i> Brand Portfolios
-                        </li>
-                        <li onclick="goToService('interiors')" style="cursor: pointer;">
-                            <i class="fas fa-building"></i> Architectural Photography
-                        </li>
-                        <li onclick="goToService('ecommerce')" style="cursor: pointer;">
-                            <i class="fas fa-shopping-cart"></i> E-Commerce Visuals
-                        </li>
-                        <li onclick="goToService('studio')" style="cursor: pointer;">
-                            <i class="fas fa-camera"></i> Studio Rentals
-                        </li>
-                    </ul>
+                    <h3>Our Services</h3>
+                    <div class="footer-accordion" id="footerServicesAccordion">
+                        <button class="footer-accordion-toggle" type="button" aria-expanded="false">
+                            <span><i class="fas fa-camera footer-acc-icon"></i> &nbsp;Browse All Services</span>
+                            <i class="fas fa-chevron-down footer-acc-chevron"></i>
+                        </button>
+                        <div class="footer-accordion-panel">
+                            <ul>
+                                <li onclick="goToService('food')">
+                                    <i class="fas fa-utensils"></i> Food Photography
+                                </li>
+                                <li onclick="goToService('product')">
+                                    <i class="fas fa-box-open"></i> Product Photography
+                                </li>
+                                <li onclick="goToService('fashion')">
+                                    <i class="fas fa-tshirt"></i> Fashion Photography
+                                </li>
+                                <li onclick="goToService('pets')">
+                                    <i class="fas fa-paw"></i> Pet Photography
+                                </li>
+                                <li onclick="goToService('brand')">
+                                    <i class="fas fa-briefcase"></i> Brand Portfolios
+                                </li>
+                                <li onclick="goToService('interiors')">
+                                    <i class="fas fa-building"></i> Architectural Photography
+                                </li>
+                                <li onclick="goToService('ecommerce')">
+                                    <i class="fas fa-shopping-cart"></i> E-Commerce Visuals
+                                </li>
+                                <li onclick="goToService('studio')">
+                                    <i class="fas fa-camera"></i> Studio Rentals
+                                </li>
+                                <li onclick="goToService('commercial')">
+                                    <i class="fas fa-bullhorn"></i> Commercial Brand Photography
+                                </li>
+                                <li onclick="goToService('portrait')">
+                                    <i class="fas fa-user-circle"></i> Portrait & Lifestyle Sessions
+                                </li>
+                                <li onclick="goToService('corporate')">
+                                    <i class="fas fa-users"></i> Corporate Photography
+                                </li>
+                                <li onclick="goToService('drone')">
+                                    <i class="fas fa-plane"></i> Aerial & Drone Photography
+                                </li>
+                                <li onclick="goToService('industrial')">
+                                    <i class="fas fa-industry"></i> Industrial Documentation
+                                </li>
+                                <li onclick="goToService('social')">
+                                    <i class="fas fa-hashtag"></i> Social Media Content Creation
+                                </li>
+                                <li onclick="goToService('editing')">
+                                    <i class="fas fa-magic"></i> Post-Production & Editing
+                                </li>
+                                <li onclick="goToService('consultation')">
+                                    <i class="fas fa-comments"></i> Photography Consultation
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 
+                <!-- Quick Links — now also as a dropdown -->
                 <div>
-                    <h3>All Services</h3>
-                    <ul class="all-features-list">
-                        <li onclick="goToService('wedding')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Wedding & Event Photography
-                        </li>
-                        <li onclick="goToService('commercial')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Commercial Brand Photography
-                        </li>
-                        <li onclick="goToService('portrait')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Portrait & Lifestyle Sessions
-                        </li>
-                        <li onclick="goToService('food')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Product & Food Styling
-                        </li>
-                        <li onclick="goToService('fashion')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Fashion & Editorial Photography
-                        </li>
-                        <li onclick="goToService('interiors')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Real Estate & Architecture
-                        </li>
-                        <li onclick="goToService('corporate')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Corporate Photography
-                        </li>
-                        <li onclick="goToService('drone')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Aerial & Drone Photography
-                        </li>
-                        <li onclick="goToService('industrial')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Industrial Documentation
-                        </li>
-                        <li onclick="goToService('social')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Social Media Content Creation
-                        </li>
-                        <li onclick="goToService('editing')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Post-Production & Editing
-                        </li>
-                        <li onclick="goToService('consultation')" style="cursor: pointer;">
-                            <i class="fas fa-check"></i> Photography Consultation
-                        </li>
-                    </ul>
+                    <h3>Quick Links</h3>
+                    <div class="footer-accordion" id="footerQuickLinksAccordion">
+                        <button class="footer-accordion-toggle" type="button" aria-expanded="false">
+                            <span><i class="fas fa-link footer-acc-icon"></i> &nbsp;Browse Quick Links</span>
+                            <i class="fas fa-chevron-down footer-acc-chevron"></i>
+                        </button>
+                        <div class="footer-accordion-panel">
+                            <ul>
+                                <li onclick="showPage('home')">
+                                    <i class="fas fa-home"></i> Home
+                                </li>
+                                <li onclick="showPage('services')">
+                                    <i class="fas fa-camera"></i> Services
+                                </li>
+                                <li onclick="showPage('gallery')">
+                                    <i class="fas fa-images"></i> Portfolio
+                                </li>
+                                <li onclick="showPage('about')">
+                                    <i class="fas fa-user"></i> About Us
+                                </li>
+                                <li onclick="showPage('contact')">
+                                    <i class="fas fa-envelope"></i> Contact
+                                </li>
+                                <li onclick="showPage('contact')">
+                                    <i class="fas fa-calendar-check"></i> Book a Session
+                                </li>
+                                <li onclick="window.open('https://www.instagram.com/pqstudios_hyd', '_blank')">
+                                    <i class="fab fa-instagram"></i> Instagram Gallery
+                                </li>
+                                <li onclick="window.open('https://www.google.com/search?q=pq+studios+hyderabad+reviews', '_blank')">
+                                    <i class="fas fa-star"></i> Client Reviews
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
             
@@ -2605,13 +2730,14 @@
             loadFeaturedWork();
             loadClients();
             loadServices();
-            loadPortfolioSections();
+            loadGallerySections();
             initSimpleDropdown();
-            initPortfolioModal();
+            initGalleryModal();
             initContactForm();
             initBackToTop();
             initMobileMenu();
             initReviewsAnimation();
+            initFooterAccordion();
             initPage();
             console.log('PQ Studios Website - Initialization Complete!');
         });
@@ -2638,9 +2764,9 @@
             window.scrollTo(0, 0);
             closeMenu();
             
-            if (pageId !== 'Portfolio') {
-                const dropdownMenu = document.getElementById('PortfolioDropdownMenu');
-                const dropdownToggle = document.getElementById('PortfolioDropdownToggle');
+            if (pageId !== 'gallery') {
+                const dropdownMenu = document.getElementById('galleryDropdownMenu');
+                const dropdownToggle = document.getElementById('galleryDropdownToggle');
                 if (dropdownMenu && dropdownToggle) {
                     dropdownMenu.classList.remove('active');
                     dropdownToggle.classList.remove('active');
@@ -2699,6 +2825,20 @@
             document.body.style.overflow = '';
         }
 
+        // ===== FOOTER ACCORDIONS (Services + Quick Links, same behavior) =====
+        function initFooterAccordion() {
+            const accordions = document.querySelectorAll('.footer-accordion');
+            accordions.forEach(accordion => {
+                const toggle = accordion.querySelector('.footer-accordion-toggle');
+                if (!toggle) return;
+
+                toggle.addEventListener('click', function() {
+                    const isOpen = accordion.classList.toggle('open');
+                    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            });
+        }
+
         // ===== SLIDESHOW =====
         let slideshowInterval;
         let currentSlide = 0;
@@ -2744,9 +2884,9 @@
                 const itemElement = document.createElement('div');
                 itemElement.className = 'featured-item';
                 itemElement.addEventListener('click', () => {
-                    showPage('Portfolio');
+                    showPage('gallery');
                     setTimeout(() => {
-                        scrollToPortfolioCategory(item.category);
+                        scrollToGalleryCategory(item.category);
                     }, 100);
                 });
                 
@@ -2906,7 +3046,7 @@
                         <button class="btn btn-primary book-service-btn" data-service="${service.id}">
                             <i class="fas fa-calendar-check"></i> Schedule Consultation
                         </button>
-                        <button class="btn btn-outline view-Portfolio-btn" data-category="${service.id}">
+                        <button class="btn btn-outline view-gallery-btn" data-category="${service.id}">
                             <i class="fas fa-images"></i> View Portfolio
                         </button>
                     </div>
@@ -2925,12 +3065,12 @@
                 });
             });
 
-            document.querySelectorAll('.view-Portfolio-btn').forEach(btn => {
+            document.querySelectorAll('.view-gallery-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const category = this.getAttribute('data-category');
-                    showPage('Portfolio');
+                    showPage('gallery');
                     setTimeout(() => {
-                        scrollToPortfolioCategory(category);
+                        scrollToGalleryCategory(category);
                     }, 100);
                 });
             });
@@ -2989,7 +3129,6 @@
                     
                     // Show notification for services that aren't on the page
                     const missingServices = {
-                        'wedding': 'Wedding & Events Photography',
                         'corporate': 'Corporate Photography',
                         'drone': 'Drone Photography',
                         'social': 'Social Media Content',
@@ -3003,9 +3142,9 @@
             }, 300);
         }
 
-        // ===== Portfolio =====
+        // ===== GALLERY =====
         // UPDATED: All categories with correct image counts
-        const PortfolioCategories = [
+        const galleryCategories = [
             { id: 'food', name: 'Food Photography', count: 15, icon: 'fa-utensils' },
             { id: 'product', name: 'Product Photography', count: 15, icon: 'fa-box-open' },
             { id: 'fashion', name: 'Fashion & Lifestyle', count: 15, icon: 'fa-tshirt' },
@@ -3017,16 +3156,16 @@
         ];
 
         function initSimpleDropdown() {
-            const dropdownToggle = document.getElementById('PortfolioDropdownToggle');
-            const dropdownMenu = document.getElementById('PortfolioDropdownMenu');
+            const dropdownToggle = document.getElementById('galleryDropdownToggle');
+            const dropdownMenu = document.getElementById('galleryDropdownMenu');
 
             if (!dropdownToggle || !dropdownMenu) return;
 
             dropdownMenu.innerHTML = '';
 
-            PortfolioCategories.forEach(category => {
+            galleryCategories.forEach(category => {
                 const item = document.createElement('a');
-                item.href = `#Portfolio-${category.id}`;
+                item.href = `#gallery-${category.id}`;
                 item.className = 'simple-dropdown-item';
                 item.innerHTML = `<i class="fas ${category.icon}"></i> ${category.name}`;
                 
@@ -3034,7 +3173,7 @@
                     e.preventDefault();
                     dropdownToggle.classList.remove('active');
                     dropdownMenu.classList.remove('active');
-                    scrollToPortfolioCategory(category.id);
+                    scrollToGalleryCategory(category.id);
                 });
                 
                 dropdownMenu.appendChild(item);
@@ -3047,8 +3186,8 @@
             });
         }
 
-        function scrollToPortfolioCategory(categoryId) {
-            const targetSection = document.getElementById(`Portfolio-${categoryId}`);
+        function scrollToGalleryCategory(categoryId) {
+            const targetSection = document.getElementById(`gallery-${categoryId}`);
             if (!targetSection) return;
 
             const headerHeight = 70;
@@ -3062,35 +3201,35 @@
             });
         }
 
-        function loadPortfolioSections() {
-            const PortfolioSections = document.getElementById('PortfolioSections');
-            if (!PortfolioSections) return;
+        function loadGallerySections() {
+            const gallerySections = document.getElementById('gallerySections');
+            if (!gallerySections) return;
 
-            PortfolioSections.innerHTML = '';
+            gallerySections.innerHTML = '';
 
-            PortfolioCategories.forEach(category => {
+            galleryCategories.forEach(category => {
                 const section = document.createElement('section');
-                section.className = 'Portfolio-section';
-                section.id = `Portfolio-${category.id}`;
+                section.className = 'gallery-section';
+                section.id = `gallery-${category.id}`;
                 
                 const header = document.createElement('div');
                 header.className = 'section-header';
                 header.innerHTML = `<h2>${category.name}</h2>`;
                 
                 const grid = document.createElement('div');
-                grid.className = 'Portfolio-grid';
+                grid.className = 'gallery-grid';
                 grid.id = `grid-${category.id}`;
                 
                 section.appendChild(header);
                 section.appendChild(grid);
-                PortfolioSections.appendChild(section);
+                gallerySections.appendChild(section);
                 
-                loadPortfolioImages(category.id, category.count);
+                loadGalleryImages(category.id, category.count);
             });
         }
 
         // UPDATED: Fixed to match EXACT filenames from your document
-        function loadPortfolioImages(categoryId, count) {
+        function loadGalleryImages(categoryId, count) {
             const grid = document.getElementById(`grid-${categoryId}`);
             if (!grid) return;
 
@@ -3114,8 +3253,8 @@
                 // Create filename EXACTLY as in your document
                 const filename = `${baseName} ${i}.jpg`;
                 
-                const PortfolioItem = document.createElement('div');
-                PortfolioItem.className = 'Portfolio-item';
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
                 
                 const img = document.createElement('img');
                 img.src = filename;
@@ -3124,45 +3263,45 @@
                 img.dataset.index = i - 1;
                 img.dataset.category = categoryId;
                 
-                PortfolioItem.appendChild(img);
-                grid.appendChild(PortfolioItem);
+                galleryItem.appendChild(img);
+                grid.appendChild(galleryItem);
                 
                 // Add click event for modal
-                PortfolioItem.addEventListener('click', () => {
-                    openPortfolioModal(categoryId, i - 1);
+                galleryItem.addEventListener('click', () => {
+                    openGalleryModal(categoryId, i - 1);
                 });
             }
         }
 
-        // ===== FIXED Portfolio MODAL =====
-        let currentPortfolioImages = [];
+        // ===== FIXED GALLERY MODAL =====
+        let currentGalleryImages = [];
         let currentImageIndex = 0;
         let currentCategory = '';
 
-        function initPortfolioModal() {
+        function initGalleryModal() {
             const modalClose = document.getElementById('modalClose');
             const modalPrev = document.getElementById('modalPrev');
             const modalNext = document.getElementById('modalNext');
-            const PortfolioModal = document.getElementById('PortfolioModal');
+            const galleryModal = document.getElementById('galleryModal');
 
-            if (!modalClose || !modalPrev || !modalNext || !PortfolioModal) return;
+            if (!modalClose || !modalPrev || !modalNext || !galleryModal) return;
 
-            modalClose.addEventListener('click', closePortfolioModal);
+            modalClose.addEventListener('click', closeGalleryModal);
             modalPrev.addEventListener('click', showPrevImage);
             modalNext.addEventListener('click', showNextImage);
 
-            PortfolioModal.addEventListener('click', (e) => {
-                if (e.target === PortfolioModal) {
-                    closePortfolioModal();
+            galleryModal.addEventListener('click', (e) => {
+                if (e.target === galleryModal) {
+                    closeGalleryModal();
                 }
             });
 
             document.addEventListener('keydown', (e) => {
-                if (!PortfolioModal.classList.contains('active')) return;
+                if (!galleryModal.classList.contains('active')) return;
                 
                 switch(e.key) {
                     case 'Escape':
-                        closePortfolioModal();
+                        closeGalleryModal();
                         break;
                     case 'ArrowLeft':
                         showPrevImage();
@@ -3174,13 +3313,13 @@
             });
         }
 
-        function openPortfolioModal(categoryId, index) {
+        function openGalleryModal(categoryId, index) {
             const grid = document.getElementById(`grid-${categoryId}`);
             if (!grid) return;
 
             // Get all images in the current category
             const imageElements = grid.querySelectorAll('img');
-            currentPortfolioImages = Array.from(imageElements).map(img => ({
+            currentGalleryImages = Array.from(imageElements).map(img => ({
                 src: img.src,
                 alt: img.alt
             }));
@@ -3190,27 +3329,27 @@
             
             updateModalImage();
             
-            const PortfolioModal = document.getElementById('PortfolioModal');
-            PortfolioModal.classList.add('active');
+            const galleryModal = document.getElementById('galleryModal');
+            galleryModal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
-        function closePortfolioModal() {
-            const PortfolioModal = document.getElementById('PortfolioModal');
-            PortfolioModal.classList.remove('active');
+        function closeGalleryModal() {
+            const galleryModal = document.getElementById('galleryModal');
+            galleryModal.classList.remove('active');
             document.body.style.overflow = '';
         }
 
         function showPrevImage() {
-            if (currentPortfolioImages.length > 0) {
-                currentImageIndex = (currentImageIndex - 1 + currentPortfolioImages.length) % currentPortfolioImages.length;
+            if (currentGalleryImages.length > 0) {
+                currentImageIndex = (currentImageIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
                 updateModalImage();
             }
         }
 
         function showNextImage() {
-            if (currentPortfolioImages.length > 0) {
-                currentImageIndex = (currentImageIndex + 1) % currentPortfolioImages.length;
+            if (currentGalleryImages.length > 0) {
+                currentImageIndex = (currentImageIndex + 1) % currentGalleryImages.length;
                 updateModalImage();
             }
         }
@@ -3219,14 +3358,14 @@
             const modalImage = document.getElementById('modalImage');
             const modalCounter = document.getElementById('modalCounter');
 
-            if (currentPortfolioImages.length === 0) return;
+            if (currentGalleryImages.length === 0) return;
 
-            const imageData = currentPortfolioImages[currentImageIndex];
+            const imageData = currentGalleryImages[currentImageIndex];
             
             modalImage.src = imageData.src;
             modalImage.alt = imageData.alt;
             
-            modalCounter.textContent = `${currentImageIndex + 1} / ${currentPortfolioImages.length}`;
+            modalCounter.textContent = `${currentImageIndex + 1} / ${currentGalleryImages.length}`;
         }
 
         // ===== REVIEWS ANIMATION =====
